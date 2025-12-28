@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#007bff">
+    <title>Riwayat Aktivitas</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="aktivitas.css">
+</head>
+
+<body>
+    <div id="mainPage" class="page active">
+        <div class="header" onclick="location.href='dashboard.html'">
+            <span class="back" id="backButton">&lt;</span> Riwayat Aktivitas
+        </div>
+
+        <div class="search-bar">
+            <input type="text" id="searchInput" class="search-input" placeholder="Cari nama atau tanggal...">
+        </div>
+
+        <div class="section-header">
+            <span>Daftar Riwayat</span>
+            <button id="sortButton" class="sort-button">
+            Urutkan <span id="sortIcon">▼</span>
+        </button>
+        </div>
+
+        <div class="transaction-list" id="transactionList">
+            <div class="transaction-item" data-index="0">
+                <div class="transaction-icon">AA</div>
+                <div class="transaction-details">
+                    <div class="transaction-name">Aidil Akmal Rizqy</div>
+                    <div class="transaction-time">21 Des 2025 · 13:45</div>
+                </div>
+                <div class="transaction-amount negative">-Laporan</div>
+                <span class="status-icon">○</span>
+            </div>
+
+            <div class="transaction-item" data-index="1">
+                <div class="transaction-icon">AG</div>
+                <div class="transaction-details">
+                    <div class="transaction-name">Alghifary</div>
+                    <div class="transaction-time">22 Des 2025 · 13:45</div>
+                </div>
+                <div class="transaction-amount negative">-Laporan</div>
+                <span class="status-icon">○</span>
+            </div>
+
+            <div class="transaction-item" data-index="2">
+                <div class="transaction-icon">AR</div>
+                <div class="transaction-details">
+                    <div class="transaction-name">Ardi</div>
+                    <div class="transaction-time">24 Des 2025 · 13:45</div>
+                </div>
+                <div class="transaction-amount negative">-Laporan</div>
+                <span class="status-icon">○</span>
+            </div>
+
+            <div class="transaction-item" data-index="3">
+                <div class="transaction-icon">F</div>
+                <div class="transaction-details">
+                    <div class="transaction-name">farel</div>
+                    <div class="transaction-time">2 Des 2025 · 13:45</div>
+                </div>
+                <div class="transaction-amount negative">-Laporan</div>
+                <span class="status-icon">○</span>
+            </div>
+
+            <div class="transaction-item" data-index="4">
+                <div class="transaction-icon">FK</div>
+                <div class="transaction-details">
+                    <div class="transaction-name">fikral</div>
+                    <div class="transaction-time">13 Des 2025 · 13:45</div>
+                </div>
+                <div class="transaction-amount positive">-Laporan</div>
+                <span class="status-icon">○</span>
+            </div>
+
+            <div class="transaction-item" data-index="5">
+                <div class="transaction-icon">EG</div>
+                <div class="transaction-details">
+                    <div class="transaction-name">eGRI</div>
+                    <div class="transaction-time">22 Des 2025 · 13:45</div>
+                </div>
+                <div class="transaction-amount negative">-Laporan</div>
+                <span class="status-icon">○</span>
+            </div>
+
+            <div class="transaction-item" data-index="6">
+                <div class="transaction-icon">AD</div>
+                <div class="transaction-details">
+                    <div class="transaction-name">Adi</div>
+                    <div class="transaction-time">17 Des 2025 · 13:45</div>
+                </div>
+                <div class="transaction-amount negative">-Laporan</div>
+                <span class="status-icon">○</span>
+            </div>
+
+            <div class="transaction-item" data-index="7">
+                <div class="transaction-icon">M</div>
+                <div class="transaction-details">
+                    <div class="transaction-name">MARSYA</div>
+                    <div class="transaction-time">22 Des 2025 · 13:45</div>
+                </div>
+                <div class="transaction-amount negative">-Laporan</div>
+                <span class="status-icon">○</span>
+            </div>
+
+            <div class="transaction-item" data-index="8">
+                <div class="transaction-icon">D</div>
+                <div class="transaction-details">
+                    <div class="transaction-name">dapa</div>
+                    <div class="transaction-time">22 Des 2025 · 13:45</div>
+                </div>
+                <div class="transaction-amount negative">-Laporan</div>
+                <span class="status-icon">○</span>
+            </div>
+
+            <div class="transaction-item" data-index="9">
+                <div class="transaction-icon">ER</div>
+                <div class="transaction-details">
+                    <div class="transaction-name">ERLICA</div>
+                    <div class="transaction-time">22 Des 2025 · 13:45</div>
+                </div>
+                <div class="transaction-amount positive">-Scanner</div>
+                <span class="status-icon">○</span>
+            </div>
+
+            <div class="transaction-item" data-index="10">
+                <div class="transaction-icon">A</div>
+                <div class="transaction-details">
+                    <div class="transaction-name">Alam</div>
+                    <div class="transaction-time">10 Des 2025 · 13:45</div>
+                </div>
+                <div class="transaction-amount negative">-Laporan</div>
+                <span class="status-icon">○</span>
+            </div>
+
+            <div class="transaction-item" data-index="11">
+                <div class="transaction-icon">D</div>
+                <div class="transaction-details">
+                    <div class="transaction-name">dANNY</div>
+                    <div class="transaction-time">19 Des 2025 · 13:45</div>
+                </div>
+                <div class="transaction-amount positive">-Game</div>
+                <span class="status-icon">○</span>
+            </div>
+
+            <div class="transaction-item" data-index="12">
+                <div class="transaction-icon">R</div>
+                <div class="transaction-details">
+                    <div class="transaction-name">Ropik</div>
+                    <div class="transaction-time">14 Des 2025 · 13:45</div>
+                </div>
+                <div class="transaction-amount negative">-Laporan</div>
+                <span class="status-icon">○</span>
+            </div>
+        </div>
+        <div class="overlay" id="overlay"></div>
+        <div class="bottom-sheet" id="bottomSheet">
+            <div class="sheet-handle"></div>
+            <div class="sheet-content">
+                <div class="sheet-header">
+                    <h3>Detail Riwayat</h3>
+                    <span class="close-sheet" id="closeSheet">×</span>
+                </div>
+                <div class="sheet-body">
+                    <div class="detail-icon" id="popupIcon"></div>
+                    <h2 id="popupName"></h2>
+                    <p id="popupTime"></p>
+                    <p id="popupType"></p>
+                    <button class="detail-button" id="viewDetailBtn">Lihat Detail Riwayat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="detailPage" class="page">
+        <div class="header">
+            <span class="back" id="backToMain">&lt;</span> Detail Riwayat
+        </div>
+        <div class="detail-container">
+            <div class="detail-header">
+                <div class="detail-icon-big" id="detailIcon"></div>
+                <h2 id="detailName"></h2>
+                <p id="detailTypeText"></p>
+            </div>
+            <div class="detail-body">
+                <div class="info-row"><span class="label">Nama</span><span class="value" id="detailName2"></span></div>
+                <div class="info-row"><span class="label">Waktu</span><span class="value" id="detailTime"></span></div>
+                <div class="info-row"><span class="label">Jenis</span><span class="value" id="detailJenis"></span></div>
+                <div class="info-row"><span class="label">Status</span><span class="value status-success">Sukses</span></div>
+                <div class="info-row"><span class="label">ID Riwayat</span><span class="value">#TRX-202512-001</span></div>
+                <div class="info-row" style="border:none; justify-content: center; margin-top: 30px;">
+                    <button class="detail-button" id="goDownload">📥 Unduh Riwayat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="downloadPage" class="page">
+        <div class="header">
+            <span class="back" id="backToDetail">&lt;</span> Unduh Riwayat
+        </div>
+        <div class="detail-container" id="pdfContent">
+            <div class="detail-header">
+                <div class="detail-icon-big" id="downloadIcon"></div>
+                <h2 id="downloadName"></h2>
+                <p id="downloadTypeText"></p>
+            </div>
+            <div class="detail-body">
+                <h3 style="text-align:center; color:#333; margin-bottom:20px;">Detail Riwayat Aktivitas</h3>
+                <div class="info-row"><span class="label">Nama</span><span class="value" id="downloadName2"></span></div>
+                <div class="info-row"><span class="label">Waktu</span><span class="value" id="downloadTime"></span></div>
+                <div class="info-row"><span class="label">Jenis</span><span class="value" id="downloadJenis"></span></div>
+                <div class="info-row"><span class="label">Status</span><span class="value status-success">Sukses</span></div>
+                <div class="info-row"><span class="label">ID Riwayat</span><span class="value">#TRX-202512-001</span></div>
+            </div>
+            <div style="text-align:center; margin:40px 0 20px;">
+                <button class="detail-button" id="downloadPdfBtn">📥 Unduh sebagai PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="aktivitas.js"></script>
+</body>
+
+</html>

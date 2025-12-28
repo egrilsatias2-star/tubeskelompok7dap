@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#007bff">
+    <title>Layanan Pengaduan</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <link rel="stylesheet" href="pengaduan.css">
+</head>
+
+<body>
+<section class="box">
+    <div id="page1" class="page active">
+        <div class="header">Layanan Pengaduan</div>
+        <div class="form-container">
+            <h2>Langkah 1 dari 3</h2>
+            <p style="text-align:center; color:#666; margin-bottom:30px;">Masukkan nama dan kontak Anda</p>
+            <form id="form1">
+                <div class="input-group">
+                    <label>Nama Lengkap *</label>
+                    <input type="text" id="nama" required placeholder="Contoh: Aidil Akmal Rizqy">
+                </div>
+                <div class="input-group">
+                    <label>Email atau No. HP *</label>
+                    <input type="text" id="kontak" required placeholder="email@contoh.com atau 08123456789">
+                </div>
+                <button type="submit" class="submit-button">Lanjut</button>
+            </form>
+        </div>
+    </div>
+    <div id="page2" class="page">
+        <div class="dashboard-header">
+            <span class="back" id="backToPage1">&lt;</span>
+            <p id="page2Jenis">Riwayat Laporan</p>
+        </div>
+
+        <div class="form-container">
+            <h2>Langkah 2 dari 3</h2>
+            <p style="text-align:center; color:#666; margin-bottom:30px;">Pilih jenis dan jelaskan pengaduan Anda</p>
+            <form id="form2">
+                <div class="input-group">
+                    <label>Jenis Pengaduan *</label>
+                    <select id="jenis" required>
+                    <option value="" disabled selected>Pilih jenis pengaduan</option>
+                    <option>Laporan</option>
+                    <option>Keluhan Produk</option>
+                    <option>Keluhan Layanan</option>
+                    <option>Saran</option>
+                    <option>Lainnya</option>
+                </select>
+                </div>
+                <div class="input-group">
+                    <label>Deskripsi Pengaduan *</label>
+                    <textarea id="deskripsi" rows="6" required placeholder="Jelaskan secara detail..."></textarea>
+                </div>
+                <button type="submit" class="submit-button">Lihat Preview</button>
+            </form>
+        </div>
+    </div>
+    <div id="page3" class="page">
+        <div class="dashboard-header">
+            <span class="back" id="backToPage2">&lt;</span>
+            <div class="pdf-icon" id="previewIcon"></div>
+            <h1 id="previewNama"></h1>
+            <p id="previewJenis"></p>
+        </div>
+
+        <div id="pdfContent" class="pdf-body-container">
+            <div class="pdf-body">
+                <h2>Detail Riwayat Aktivitas</h2>
+                <table class="pdf-table">
+                    <tr>
+                        <td>Nama</td>
+                        <td id="previewNama2"></td>
+                    </tr>
+                    <tr>
+                        <td>Kontak</td>
+                        <td id="previewKontak"></td>
+                    </tr>
+                    <tr>
+                        <td>Waktu</td>
+                        <td id="previewWaktu"></td>
+                    </tr>
+                    <tr>
+                        <td>Jenis</td>
+                        <td id="previewJenis2"></td>
+                    </tr>
+                    <tr>
+                        <td>Status</td>
+                        <td class="status-success">Sukses</td>
+                    </tr>
+                    <tr>
+                        <td>ID Riwayat</td>
+                        <td id="previewId"></td>
+                    </tr>
+                </table>
+                <div class="description-box">
+                    <strong>Deskripsi:</strong><br>
+                    <span id="previewDeskripsi"></span>
+                </div>
+                <div style="text-align:center; margin:40px 0;">
+                    <button class="detail-button" id="downloadPdfBtn">📥 Unduh sebagai PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <script src="pengaduan.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,67 @@
+body{
+   margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff;
+    font-family: 'Segoe UI', sans-serif;
+}
+.box{
+     width: 320px;
+    height: 560px;
+    background: rgb(173, 197, 212);
+    border-radius: 28px;
+    padding: 20px;
+    position: relative;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+}
+.tabel{
+     background-color: #ffffff;
+    position: relative;
+    max-width: 420px;
+    max-height: 420px;
+    overflow-y: auto;
+    margin: 20px auto;
+    padding: 60px 20px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 420px;
+    height: auto;
+    gap: 15px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+}
+.log-aktivitas{
+      top: 15px;
+    left: 20px;
+    right: 15px;
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    color: #333;
+    top: 10px;
+    font-family: sans-serif;
+    background-color: #64646436;
+    padding: 8px 12px;
+    border-radius: 10px ;
+    width: 200px;
+    font-size: 14px;
+}
+.mengecil{
+     bottom: 10px;
+    position: absolute;
+    right: 20px;
+    font-size: medium;
+    transition: 0.3;
+    cursor: pointer;
+
+}
+.mengecil:hover{
+     transform: scale(1.2);
+    color: #3498b3;
+}

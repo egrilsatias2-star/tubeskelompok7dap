@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waste Sort Game</title>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser-arcade-physics.min.js"></script>
+    <style>
+        body { margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f0f0; }
+        canvas { border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.2); }
+    </style>
+</head>
+<body>
+
+<script>
+const config = {
+    type: Phaser.AUTO,
+    width: 360,
+    height: 640,
+    backgroundColor: '#87CEEB', 
+    physics: {
+        default: 'arcade',
+        arcade: { debug: false }
+    },
+    scene: {
+        preload: preload,
+        create: create,
+        update: update
+    }
+};
+
+const game = new Phaser.Game(config);
+let score = 0;
+let scoreText;
+
+function preload() {
+   
+    this.load.image('background', 'https://labs.phaser.io/assets/skies/bigsky.png');
+    this.load.image('bin_organic', 'https://labs.phaser.io/assets/sprites/crate.png');
+    this.load.image('bin_anorganic', 'https://labs.phaser.io/assets/sprites/crate32.png');
+    this.load.image('item_banana', 'https://labs.phaser.io/assets/sprites/apple.png'); 
+    this.load.image('item_can', 'https://labs.phaser.io/assets/sprites/cokecan.png');
+}
+
+function create() {
+   
+    this.add.image(180, 320, 'background').setDisplaySize(360, 640);
+    scoreText = this.add.text(140, 50, 'SCORE: 0', { fontSize: '24px', fill: '#000', fontWeight: 'bold' });
+
+   
+    const organicBin = this.add.image(100, 500, 'bin_organic').setScale(1.5).setInteractive();
+    organicBin.type = 'organic';
+
+    const anorganicBin = this.add.image(260, 500, 'bin_anorganic').setScale(1.5).setInteractive();
+    anorganicBin.type = 'anorganic';
+
+   
+    spawnItem(this);
+
+    
+    this.input.on('drag', (pointer, gameObject, dragX, dragY) => {
+        gameObject.x = dragX;
+        gameObject.y = dragY;
+    });
+
+    this.input.on('dragend', (pointer, gameObject) => {
+        
+        if (Phaser.Geom.Intersects.RectangleToRectangle(gameObject.getBounds(), organicBin.getBounds()) && gameObject.category === 'organic') {
+            handleSuccess(gameObject, this);
+        } else if (Phaser.Geom.Intersects.RectangleToRectangle(gameObject.getBounds(), anorganicBin.getBounds()) && gameObject.category === 'anorganic') {
+            handleSuccess(gameObject, this);
+        } else {
+           
+            gameObject.x = gameObject.input.dragStartX;
+            gameObject.y = gameObject.input.dragStartY;
+        }
+    });
+}
+
+function spawnItem(scene) {
+    const isOrganic = Math.random() > 0.5;
+    const itemKey = isOrganic ? 'item_banana' : 'item_can';
+    const item = scene.add.sprite(180, 650, itemKey).setInteractive();
+    
+    item.category = isOrganic ? 'organic' : 'anorganic';
+    scene.input.setDraggable(item);
+
+   
+    scene.tweens.add({
+        targets: item,
+        y: 350,
+        duration: 500,
+        ease: 'Power2'
+    });
+}
+
+function handleSuccess(item, scene) {
+    score += 250;
+    scoreText.setText('SCORE: ' + score);
+    
+   
+    scene.tweens.add({
+        targets: item,
+        scale: 0,
+        alpha: 0,
+        duration: 200,
+        onComplete: () => {
+            item.destroy();
+            spawnItem(scene); // Munculkan item baru
+        }
+    });
+}
+
+function update() {}
+</script>
+</body>
+</html>
